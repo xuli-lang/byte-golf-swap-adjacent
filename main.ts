@@ -2,7 +2,9 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const inputFolder = process.env.MAKEFUN_INPUT_DIR || "/input";
 const outputFolder = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-const inputName = readdirSync(inputFolder)[0];
+const inputFiles = readdirSync(inputFolder).filter((name) => /\.in$/.test(name));
+if (inputFiles.length !== 1) throw new Error("Expected exactly one .in file");
+const inputName = inputFiles[0];
 const inputText = readFileSync(inputFolder + "/" + inputName, "utf8");
 
 const outputText = inputText.split("\n").map((line) => {
